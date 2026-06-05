@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | KANA DONGHO TRESOR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES ET DESIGN SYSTEM --- */
+        
+         :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --text-gray: #64748b;
+            --card-bg: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        /* --- NAVIGATION --- */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1.2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        /* --- SECTIONS GENERALE --- */
+        
+        section {
+            padding: 5rem 10% 3rem 10%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--dark-color);
+        }
+        
+        section h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+        /* --- HERO SECTION --- */
+        
+        .hero {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding-top: 8rem;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+        
+        .hero .bloc {
+            flex: 1;
+        }
+        
+        .hero .profil {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            border: 8px solid #ffffff;
+            display: block;
+            margin: 0 auto;
+            transition: var(--transition);
+        }
+        
+        .hero .profil:hover {
+            transform: scale(1.03);
+        }
+        
+        .hero h3 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            font-weight: 500;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero h2::after {
+            display: none;
+        }
+        
+        .hero p {
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            max-width: 600px;
+        }
+        
+        .hero-buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn.btn-alt {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: none;
+        }
+        
+        .btn.btn-alt:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        /* --- A PROPOS --- */
+        
+        #apropos {
+            background-color: #ffffff;
+        }
+        
+        #apropos p {
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+        /* --- COMPETENCES --- */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card i.tech-icon {
+            font-size: 2.5rem;
+        }
+        
+        .icon-html {
+            color: #e34c26;
+        }
+        
+        .icon-css {
+            color: #264de4;
+        }
+        
+        .icon-js {
+            color: #f0db4f;
+        }
+        
+        .icon-python {
+            color: #3776ab;
+        }
+        
+        .icon-figma {
+            color: #f24e1e;
+        }
+        
+        .icon-office {
+            color: #107c41;
+        }
+        /* --- PROJETS --- */
+        
+        #projets {
+            background-color: #f1f5f9;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .card-img {
+            position: relative;
+            overflow: hidden;
+            height: 200px;
+            background-color: #cbd5e1;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .card-img img {
+            transform: scale(1.05);
+        }
+        
+        .lien-externe {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .lien-externe:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .project-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-content p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        
+        .tags {
+            margin-top: auto;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 1rem;
+        }
+        
+        .tagss {
+            font-size: 0.9rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .badge {
+            background: #f1f5f9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .btn-prototype {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+        
+        .btn-prototype:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
+        }
+        /* --- FOOTER / CONTACT --- */
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 4rem 10% 2rem 10%;
+            text-align: center;
+        }
+        
+        footer h2 {
+            color: white;
+        }
+        
+        footer h2::after {
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            margin: 2rem 0;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-links .icone-button {
+            background: #25d366;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        
+        .footer-links .icone-button:hover {
+            background: #128c7e;
+            transform: translateY(-2px);
+        }
+        
+        .copyright {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            border-top: 1px solid #334155;
+            padding-top: 1.5rem;
+        }
+        /* --- RESPONSIVE DESIGN --- */
+        
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 5%;
+            }
+            nav ul {
+                display: none;
+                /* Simplifié pour l'exemple, nécessite un menu burger en JS complet */
+            }
+            .hero-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 2rem;
+            }
+            .hero h2 {
+                text-align: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            section {
+                padding: 5rem 5% 2rem 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="logo">TRESOR</div>
+        <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="accueil" class="hero">
+        <div class="hero-container">
+            <div class="bloc">
+                <img src="image/profil1.png.jpeg" class="profil">
+            </div>
+            <div class="bloc">
+                <h3>Salut, je suis</h3>
+                <h1>KANA DONGHO TRESOR</h1>
+                <h2>Étudiant en Génie Informatique</h2>
+
+                <p>
+                    Je poursuis une formation en Génie Informatique et développe progressivement mes compétences en programmation, développement web, bases de données et conception de solutions numériques.
+                </p>
+
+                <p>
+                    Mon objectif est d'acquérir une vision complète de l'informatique tout en réalisant des projets concrets et utiles.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projets" class="btn">Voir mes projets</a>
+                    <a href="#contact" class="btn btn-alt">Me contacter</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="apropos">
+        <h2>À propos</h2>
+        <p>Sérieux, curieux et motivé, je suis étudiant à l'IUT de Douala. En dehors de ma formation, j'acquiers régulièrement de nouvelles connaissances grâce à mes recherches et expériences de terrain.</p>
+        <p>Je suis particulièrement attiré par la cybersécurité, l'intelligence artificielle, le design et le développement web.</p>
+        <p>Je maîtrise également les outils bureautiques tels que Word et Excel. Mon ambition est de progresser continuellement afin de devenir un professionnel reconnu dans le domaine des technologies numériques.</p>
+    </section>
+
+    <section id="competences">
+        <h2>Mes Compétences</h2>
+
+        <div class="grid">
+            <div class="card">
+                <i class="fab fa-html5 tech-icon icon-html"></i>
+                <span>HTML5</span>
+            </div>
+            <div class="card">
+                <i class="fab fa-css3-alt tech-icon icon-css"></i>
+                <span>CSS3</span>
+            </div>
+            <div class="card">
+                <i class="fab fa-js tech-icon icon-js"></i>
+                <span>JavaScript</span>
+            </div>
+            <div class="card">
+                <i class="fab fa-python tech-icon icon-python"></i>
+                <span>Python</span>
+            </div>
+            <div class="card">
+                <i class="fab fa-figma tech-icon icon-figma"></i>
+                <span>Design UI/UX</span>
+            </div>
+            <div class="card">
+                <i class="fas fa-file-excel tech-icon icon-office"></i>
+                <span>Bureautique</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projets">
+        <h2>Mes Projets</h2>
+
+        <div class="project-grid">
+
+            <div class="project-card">
+                <div class="card-img">
+                    <img src="image/portfolio1.png" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=500'" alt="Portfolio">
+                    <a href="https://myportofolioonline.netlify.app" class="lien-externe" target="_blank">/></a>
+                </div>
+                <div class="project-content">
+                    <h3>Portfolio Personnel</h3>
+                    <p>Création d'un site web portfolio dynamique pour présenter mes projets et mes compétences.</p>
+                    <div class="tags">
+                        <h4 class="tagss">Technologies :</h4>
+                        <div class="tech-badges">
+                            <span class="badge"><i class="fab fa-html5 icon-html"></i> HTML5</span>
+                            <span class="badge"><i class="fab fa-css3-alt icon-css"></i> CSS3</span>
+                            <span class="badge"><i class="fab fa-js icon-js"></i> JavaScript</span>
+                        </div>
+                        <span class="btn-prototype" style="cursor:pointer;">Voir le prototype</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-img">
+                    <img src="image/maquette.png" onerror="this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=500'" alt="Maquette application">
+                    <a href="https://www.figma.com/design/OMqmEBiaKO23MyKEqewxOD/devoir-group-ux?m=auto&t=75uggT9GvWnopXjn-6" class="lien-externe" target="_blank">/></a>
+                </div>
+                <div class="project-content">
+                    <h3>Gestion des Déchets</h3>
+                    <p>Conception UI/UX complète d'une interface mobile et web dédiée au suivi de la collecte des déchets.</p>
+                    <div class="tags">
+                        <h4 class="tagss">Technologies :</h4>
+                        <div class="tech-badges">
+                            <span class="badge"><i class="fab fa-figma icon-figma"></i> Figma</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="card-img">
+                    <img src="image/site.png" onerror="this.src='https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=500'" alt="Site E-commerce">
+                    <a href="https://monsiteonline.netlify.app" class="lien-externe" target="_blank">/></a>
+                </div>
+                <div class="project-content">
+                    <h3>Site E-Commerce</h3>
+                    <p>Conception et développement de la boutique en ligne Luxora, marque de bijoux fins et accessoires premium abordables.</p>
+                    <div class="tags">
+                        <div class="tech-badges">
+                            <span class="badge"><i class="fab fa-html5 icon-html"></i> HTML5</span>
+                            <span class="badge"><i class="fab fa-css3-alt icon-css"></i> CSS3</span>
+                            <span class="badge"><i class="fab fa-js icon-js"></i> JavaScript</span>
+                        </div>
+                        <a href="Documentationluxora.html" class="btn-prototype">En Savoir Plus</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Contact</h2>
+        <div class="footer-links">
+            <a href="mailto:tresorghokeng@gmail.com"><i class="fas fa-envelope"></i> tresorghokeng@gmail.com</a>
+            <a href="https://wa.me/237651559520" class="icone-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp : 651 559 520
+            </a>
+        </div>
+        <p class="copyright">© 2026 KANA DONGHO - Portfolio Personnel</p>
+    </footer>
+
+    <script>
+        // Effet au défilement pour réduire et colorer la barre de navigation
+        window.addEventListener('scroll', function() {
+                    const navbar = document.getElementById('navbar');
+                    if (window.scrollY > 50) {
+                        navbar.style.padding = '0.8rem 10%';
+                        navb
